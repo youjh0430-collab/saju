@@ -1,10 +1,10 @@
 /**
  * Role: 부동산 궁합 AI API 엔드포인트
  * Key Features: 사주 데이터 + 주변 환경 기반 풍수 분석
- * Dependencies: ai, @ai-sdk/openai, @/lib/prompts
+ * Dependencies: ai, @ai-sdk/google, @/lib/prompts
  */
 import { streamText } from "ai";
-import { openai } from "@ai-sdk/openai";
+import { google } from "@ai-sdk/google";
 import { getPropertySystemPrompt } from "@/lib/prompts";
 
 export async function POST(request: Request) {
@@ -21,7 +21,7 @@ ${sajuSummary}
 주변 지형과 방위를 고려하여 풍수 분석을 진행하세요.`;
 
   const result = streamText({
-    model: openai("gpt-4o"),
+    model: google("gemini-2.0-flash"),
     system: getPropertySystemPrompt(),
     messages: [{ role: "user", content: userMessage }],
   });

@@ -1,17 +1,17 @@
 /**
- * Role: 인테리어 추천 AI API — GPT-4o Vision으로 도면 분석
+ * Role: 인테리어 추천 AI API — Gemini Vision으로 도면 분석
  * Key Features: 이미지 + 사주 데이터 기반 인테리어 추천, 스트리밍
- * Dependencies: ai, @ai-sdk/openai, @/lib/prompts
+ * Dependencies: ai, @ai-sdk/google, @/lib/prompts
  */
 import { streamText } from "ai";
-import { openai } from "@ai-sdk/openai";
+import { google } from "@ai-sdk/google";
 import { getInteriorSystemPrompt } from "@/lib/prompts";
 
 export async function POST(request: Request) {
   const { sajuSummary, floorPlanUrl } = await request.json();
 
   const result = streamText({
-    model: openai("gpt-4o"),
+    model: google("gemini-2.0-flash"),
     system: getInteriorSystemPrompt(),
     messages: [
       {
