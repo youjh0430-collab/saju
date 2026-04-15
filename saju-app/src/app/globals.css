@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Pretendard 폰트 및 커스텀 테마 — 사주 앱 디자인 시스템 */
+@theme inline {
+  --font-pretendard: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  /* 기본 색상 */
+  --color-background: #f9fafb;
+  --color-foreground: #111827;
+
+  /* Primary — 인디고 계열 */
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+
+  /* 오행 색상 */
+  --color-wood: #22c55e;
+  --color-fire: #ef4444;
+  --color-earth: #eab308;
+  --color-metal: #e5e7eb;
+  --color-water: #3b82f6;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-pretendard);
+}
