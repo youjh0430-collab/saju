@@ -51,7 +51,7 @@ export interface SajuAnalysis {
 export interface PropertyResult {
   score: number;
   direction: string;
-  surroundingAnalysis: string;
+  regionAnalysis: string;
   strengths: string[];
   cautions: string[];
   remedies: string[];
@@ -92,8 +92,8 @@ export interface PropertyResultRow {
   id: string;
   saju_id: string;
   address: string;
-  lat: number;
-  lng: number;
+  lat: number | null;
+  lng: number | null;
   surroundings: Record<string, unknown> | null;
   analysis: PropertyResult | null;
   score: number | null;

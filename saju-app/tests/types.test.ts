@@ -44,8 +44,8 @@ describe("타입 정의", () => {
   it("PropertyResult는 점수와 분석을 포함한다", () => {
     const result: PropertyResult = {
       score: 82,
-      direction: "남향",
-      surroundingAnalysis: "배산임수 구조",
+      direction: "서울 남쪽(강남권)",
+      regionAnalysis: "강남권은 화 기운이 강한 번화 도심으로 용신 수(水)와 상극",
       strengths: ["안정적인 지형"],
       cautions: ["화 기운 과다"],
       remedies: ["수 관련 소품 배치"],
