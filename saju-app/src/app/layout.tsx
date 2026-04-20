@@ -9,7 +9,7 @@ import Providers from "./providers";
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
-  title: "사주로 찾는 집 — 부동산 궁합 & 인테리어 추천",
+  title: "복덕방 — 사주로 찾는 부동산 궁합 & 인테리어 추천",
   description:
     "사주팔자와 풍수지리 기반으로 나에게 맞는 집과 인테리어를 추천받으세요.",
 };

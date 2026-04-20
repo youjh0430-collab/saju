@@ -15,7 +15,7 @@ export default function Header() {
     <header className="border-b border-gray-200 bg-white">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
         <Link href="/" className="text-xl font-bold text-primary-600">
-          사주로 찾는 집
+          복덕방
         </Link>
 
         <nav className="flex items-center gap-4">

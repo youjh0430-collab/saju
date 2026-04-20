@@ -29,9 +29,9 @@ export default function HomePage() {
       {/* 히어로 섹션 */}
       <section className="py-16 text-center">
         <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
-          사주로 찾는
+          <span className="text-primary-600">복덕방</span>
           <br />
-          <span className="text-primary-600">나에게 맞는 집과 인테리어</span>
+          사주로 찾는 나에게 맞는 집과 인테리어
         </h1>
         <p className="mt-4 text-lg text-gray-600">
           사주팔자와 풍수지리를 기반으로 부동산 궁합 확인과 인테리어 배치를
