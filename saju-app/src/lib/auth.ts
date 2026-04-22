@@ -1,12 +1,13 @@
 /**
  * Role: NextAuth.js 인증 설정
  * Key Features: 구글 소셜 로그인, Supabase에 사용자 저장 (email natural key + google_id)
- * Dependencies: next-auth, @/lib/supabase
- * Notes: Google user.id는 숫자 문자열(sub) — DB users.id는 uuid 자동생성이므로 별도 google_id 컬럼에 저장
+ * Dependencies: next-auth, @/lib/supabase-admin
+ * Notes: Service role 클라이언트 사용 — RLS 우회하여 users 테이블에 저장
  */
 import { NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
-import { supabase } from "./supabase";
+import { getSupabaseAdmin } from "./supabase-admin";
+import { getSupabase } from "./supabase";
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -19,8 +20,9 @@ export const authOptions: NextAuthOptions = {
     async signIn({ user }) {
       if (!user.email) return false;
 
-      // email을 자연 키로 upsert. id는 DB가 자동 생성(uuid), google sub는 google_id에 저장
-      const { error } = await supabase
+      // service role 클라이언트로 users 테이블에 저장
+      const supabaseAdmin = getSupabaseAdmin();
+      const { error } = await supabaseAdmin
         .from("users")
         .upsert(
           {
@@ -41,6 +43,7 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       // 최초 로그인 시 DB에서 실제 uuid를 조회하여 토큰에 주입
       if (user?.email) {
+        const supabase = getSupabase();
         const { data } = await supabase
           .from("users")
           .select("id")
